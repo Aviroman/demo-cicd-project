@@ -1,0 +1,5 @@
+cd ~/demo-cicd-project
+
+git pull --rebase origin main
+
+nano buildspec.yml

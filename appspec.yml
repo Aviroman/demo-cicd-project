@@ -1,0 +1,13 @@
+
+version: 0.0
+os: linux
+
+files:
+  - source: /
+    destination: /home/ubuntu/demo-deployment
+
+hooks:
+  ApplicationStart:
+    - location: scripts/deploy.sh
+      timeout: 600
+      runas: root
