@@ -1,5 +1,40 @@
 cd ~/demo-cicd-project
 
-git pull --rebase origin main
+cat > buildspec.yml <<'EOF'
+version: 0.2
 
-nano buildspec.yml
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - echo "Installing dependencies"
+      - python3 -m venv /tmp/demo-venv
+      - /tmp/demo-venv/bin/pip install -r requirements.txt
+
+  pre_build:
+    commands:
+      - echo "Checking dependencies"
+      - /tmp/demo-venv/bin/pip list
+      - chmod +x scripts/deploy.sh scripts/validate.sh
+
+  build:
+    commands:
+      - echo "Running application tests"
+      - /tmp/demo-venv/bin/python -m pytest -v
+
+  post_build:
+    commands:
+      - echo "Build completed"
+
+artifacts:
+  files:
+    - app.py
+    - test_app.py
+    - requirements.txt
+    - Dockerfile
+    - buildspec.yml
+    - appspec.yml
+    - 'scripts/**/*'
+  discard-paths: no
+EOF
