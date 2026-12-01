@@ -1,5 +1,5 @@
-#!/bin/bash
 
+#!/bin/bash
 set -e
 
 cd "$(dirname "$0")/.."
@@ -14,11 +14,9 @@ echo "Removing old container"
 docker rm -f demo-app || true
 
 echo "Starting new container"
-docker run -d \
-    --name demo-app \
+docker run -d --name demo-app \
     --restart unless-stopped \
-    -p 5000:5000 \
-    demo-app:latest
+    -p 5000:5000 demo-app:latest
 
 echo "Validating application"
 bash scripts/validate.sh

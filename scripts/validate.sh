@@ -1,7 +1,8 @@
+
 #!/bin/bash
 set -e
 
-echo "Waiting for application to start..."
+echo "Waiting for application to start"
 
 for i in {1..15}
 do
