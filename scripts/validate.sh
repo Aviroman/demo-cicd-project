@@ -1,11 +1,21 @@
 #!/bin/bash
-
 set -e
 
-echo "Checking application health"
+echo "Waiting for application to start..."
 
-curl --fail --retry 5 --retry-connrefused \
-    --retry-delay 2 --max-time 5 \
-    http://localhost:5000/health
+for i in {1..15}
+do
+    if curl -fsS --max-time 5 http://127.0.0.1:5000/health
+    then
+        echo ""
+        echo "Application health check successful"
+        exit 0
+    fi
 
-echo "Application is healthy"
+    echo "Attempt $i failed. Retrying..."
+    sleep 3
+done
+
+echo "Application health check failed"
+docker logs --tail 50 demo-app
+exit 1
